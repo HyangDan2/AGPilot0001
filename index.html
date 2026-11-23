@@ -24,6 +24,22 @@
     <link rel="icon" href="./assets/title/eira-face-icon-192.png?v=20261109" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="./assets/title/eira-face-apple-touch-icon.png?v=20261109" sizes="180x180" />
     <link rel="stylesheet" href="./src/style.css" />
+    <script>
+      (function () {
+        var root = document.documentElement;
+        if (window.self !== window.top || new URLSearchParams(location.search).get('embed') === 'launcher') {
+          root.dataset.embedded = 'launcher';
+        }
+        window.addEventListener('message', function (e) {
+          var d = e.data;
+          if (!d || d.type !== 'hd2:viewport') return;
+          root.dataset.embedded = 'launcher';
+          if (typeof d.height === 'number' && d.height > 0) {
+            root.style.setProperty('--app-vh', d.height + 'px');
+          }
+        });
+      })();
+    </script>
   </head>
   <body>
     <div id="app">
